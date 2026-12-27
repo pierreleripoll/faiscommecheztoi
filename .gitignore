@@ -14,3 +14,16 @@ formulaires
 # de l'admin, régénérés au build (generateAgendaIcs.mjs)
 public/agenda
 public/admin/horaires.json
+
+# wtx: per-worktree files, local to one checkout
+.env.worktree
+.wt-logs/
+PROMPT.md
+PROMPT.sent.md
+PLAN.md
+.claude/settings.local.json
+.claude/agents/Explore.md
+.claude/rules/wtx.md
+.claude/worktrees/
+opencode.json
+.workmux.yaml

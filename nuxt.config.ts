@@ -141,7 +141,8 @@ export default defineNuxtConfig({
 
   devServer: {
     host: "0.0.0.0",
-    port: 3000,
+    // Chaque worktree wtx a son port dans FRONTEND_PORT, le checkout principal garde 3000.
+    port: Number(process.env.FRONTEND_PORT) || 3000,
   },
 
   compatibilityDate: "2026-08-10",

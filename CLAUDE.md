@@ -53,6 +53,18 @@ Pas de tests ni de linter configurés.
 
 - **Aperçu en direct.** Le volet d'aperçu de Sveltia montre le vrai site, mis à jour à chaque frappe. `public/admin/apercu.js` enregistre un *preview template* (Sveltia embarque React et expose `createClass`/`h` — pas de build) qui rend une iframe sur `${location.origin}/?apercu#apercu` (le hash coupe le rideau ; l'iframe de Sveltia est une URL `blob:`, d'où l'origine absolue) et lui `postMessage` `{ type: 'fcct-apercu', section, fichier, data, assets }` à chaque changement (debounce 120 ms, blobs des images fraîchement choisies via `getAsset`). Côté site, `apercu/plugin.client.js` — hors de `plugins/` exprès, enregistré dans `nuxt.config.ts` seulement si `NUXT_PUBLIC_APERCU=1` — ne s'active que dans une iframe avec `?apercu`, après `app:mounted` ; il parse le markdown avec `parseMarkdown` de `@nuxtjs/mdc/runtime` (import paresseux, même AST que le build) et pose le document dans `useState('apercu-surcharges')`, indexé par clé `useAsyncData`. `composables/useContenu.js` (`useContenu(cle, requete, { tri })`) remplace `useAsyncData` dans `pages/index.vue` et `PiedDePage.vue` et rend la surcharge quand elle existe (collections : remplacement par `_file`, puis `TRI_ORDRE` / `TRI_ANNEE_DESC`). En mode aperçu (`useApercuActif()`), `ThumbhashImage` et les logos rendent un `<img>` brut — les dérivées IPX n'existent que pour ce que le build a vu — et le ratio se mesure au chargement. Le plugin sélectionne aussi l'année et retourne la carte éditée (`useState('artistes-annee')`, `useState('artistes-ouverte')` dans `SectionArtistes`). Dev : `NUXT_PUBLIC_APERCU=1 npm run dev`.
 
+## Worktrees (wtx)
+
+Chaque branche a son worktree, sa session tmux (`faiscommecheztoi/<branche>`) et son agent, réglés dans `wtx.toml`. Dans un worktree :
+
+- Le port est dans `.env.worktree` (`FRONTEND_PORT`). Ne jamais l'écrire en dur.
+- Le serveur de dev tourne déjà dans son panneau, avec l'aperçu du CMS. Ne pas le relancer. Ses logs : `.wt-logs/frontend.log`.
+- Pour l'appeler : `wtx curl frontend /`. Un `curl` normal ne l'atteint pas depuis le sandbox.
+- Pour arrêter un serveur, viser son propre processus ou son port, jamais un `pkill -f nuxt` : il couperait ceux des autres worktrees.
+- `.ipx-cache` et `formulaires` sont des liens vers le checkout principal : une modification touche tout le monde.
+- Travailler sur sa branche, ne jamais pousser `dev` (un hook pre-push le refuse). Une fois le travail commité, un humain lance `wtx land <branche>` depuis le checkout principal.
+- `../mariaclaracastioni` se lit librement, sans jamais y écrire.
+
 ## Conventions
 
 - Les images de contenu vivent dans `public/uploads/`.
