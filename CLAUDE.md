@@ -15,7 +15,7 @@ Police : **Vevey**, servie en OTF depuis `public/fonts/` — *Positive* est le r
 ## Commands
 
 ```bash
-npm run dev            # serveur de dev sur 0.0.0.0:3000
+npm run dev            # serveur de dev sur localhost:3000
 npm run generate       # updateImageDimensions + generateAgendaIcs + nuxt generate + verifierBuild — build canonique
 npm run verifier-build # recompte les créneaux de la grille dans .output/public/index.html
 npm run update-images  # régénère width/height/ratio/thumbhash dans les frontmatters

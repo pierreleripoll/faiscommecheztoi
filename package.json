@@ -22,5 +22,10 @@
     "@types/node": "^20.19.0",
     "gray-matter": "^4.0.3",
     "sharp": "^0.33.5"
+  },
+  "overrides": {
+    "@nuxt/devtools": {
+      "vite": "~8.2.6"
+    }
   }
 }
