@@ -11,7 +11,7 @@ const DOSSIERS_LOCAUX = [
 ];
 
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   modules: ["@nuxt/content", "@nuxt/image"],
 
   // Dossiers locaux hors dépôt, que les watchers de dev (Nuxt et Vite) ne
@@ -19,7 +19,13 @@ export default defineNuxtConfig({
   // WordPress épuisent la limite inotify.
   ignore: DOSSIERS_LOCAUX.map((d) => `${d}/**`),
   vite: {
-    server: { watch: { ignored: DOSSIERS_LOCAUX.map((d) => `**/${d}/**`) } },
+    server: {
+      watch: { ignored: DOSSIERS_LOCAUX.map((d) => `**/${d}/**`) },
+    },
+    // Le serveur Vite du SSR ouvre son propre port de rechargement à chaud
+    // (24678) sur tout le réseau, sans suivre devServer.host. Il ne sert à
+    // rien : le navigateur passe par le port de dev.
+    $server: { server: { ws: false } },
   },
 
   // Hors du dossier plugins/ pour ne pas être scanné : il n'entre dans le
@@ -140,7 +146,7 @@ export default defineNuxtConfig({
   },
 
   devServer: {
-    host: "0.0.0.0",
+    host: "localhost",
     // Chaque worktree wtx a son port dans FRONTEND_PORT, le checkout principal garde 3000.
     port: Number(process.env.FRONTEND_PORT) || 3000,
   },
